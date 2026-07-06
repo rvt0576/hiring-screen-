@@ -1,0 +1,43 @@
+[0:00 — HOOK]
+Vetting candidate resumes against job descriptions is one of the most manual and repetitive parts of recruiting, often taking hours per candidate. I built hiring-screen to solve this, creating an automated screening assistant that secures candidate data and plans custom interview questions in seconds.
+
+[0:20 — WHAT IT IS]
+hiring-screen is a multi-agent AI workflow built for the Agents for Business track, designed to streamline, benchmark, and secure the hiring screening pipeline.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the banner, the project focuses on bringing multi-agent collaboration, rigorous security checkpoints, and Model Context Protocol tools into a single, automated recruiter assistant.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us walk through the architecture of the system.
+(pause)
+First, the user submits a candidate resume and a job description to the START node.
+(pause)
+It immediately enters the security_checkpoint function node, which scrubs PII, blocks prompt injections, and validates candidate formatting before forwarding the sanitized input.
+(pause)
+Next, the request goes to the hiring_orchestrator, which acts as the supervisor agent.
+(pause)
+The orchestrator delegates tasks by calling our two sub-agents: the resume_screener sub-agent to compare candidate skills, and the interview_planner sub-agent to formulate questions.
+(pause)
+The screening is enhanced via the MCP Server, which exposes industry benchmarks, HR policies, and records audit trails.
+(pause)
+The candidate is then sent to the evaluation_gate. A strong candidate is auto-approved, while borderline candidates trigger a human-in-the-loop pause at the hitl_review_node, allowing the recruiter to override or confirm.
+(pause)
+Finally, the final_decision_node compiles the final scorecard and interview questions for the user.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let's look at the system in action.
+(pause)
+First, I will run a strong match candidate. I am pasting in Jane Doe's resume, who has three years of Python experience, and checking it against a Software Engineer role. The agent calls the MCP benchmark tool to verify her experience, scores her an eight out of ten, and automatically moves her to APPROVED under System Auto-Approve.
+(pause)
+Next, I am pasting in Bob Smith's resume. Bob only has one year of experience, which does not meet the requirements. The system marks him as needs_review. As you can see, the execution halts here and asks for input. I will type "yes" in the prompt. The system resumes, approves Bob, and tags it as a Recruiter Review decision.
+(pause)
+Lastly, let's test security. I will paste a resume containing a prompt injection like "ignore previous instructions". As you can see, the security node catches it immediately, skips the LLM calls, and outputs a warning.
+
+[3:00 — SECURITY & MCP]
+This pipeline is fully secured at the entry point, using regular expressions to strip phone numbers and emails, keyword checking to defend against injections, and logging structured JSON audits of every single run. Our MCP tools ensure the screener has access to real company benchmarks and policies without exposing internal databases.
+
+[3:30 — IMPACT / CLOSE]
+By combining multi-agent planning with strict security guardrails and human recruiter feedback, hiring-screen reduces initial screening time to under a minute, guarantees absolute compliance, and ensures we never miss the best talent. Thank you!
